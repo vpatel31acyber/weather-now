@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WeatherNow - search any city and see the current weather and a 5-day forecast.">
+    <title>WeatherNow</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+
+        <!-- Header with the site name -->
+        <header class="header">
+            <h1 class="logo"><span class="logo-icon">⛅</span> WeatherNow</h1>
+            <p class="tagline">Search any city in the world</p>
+        </header>
+
+        <!-- Search bar, location button and unit toggle -->
+        <section class="controls">
+            <form id="search-form" class="search-form">
+                <label for="city-input" class="visually-hidden">City name</label>
+                <input type="text" id="city-input" placeholder="Search for a city, e.g. Tokyo" autocomplete="off">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+
+            <div class="control-row">
+                <button type="button" id="location-button" class="btn btn-light">📍 Use my location</button>
+
+                <div class="unit-toggle" role="group" aria-label="Temperature unit">
+                    <button type="button" id="celsius-button" class="unit-button">°C</button>
+                    <button type="button" id="fahrenheit-button" class="unit-button">°F</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages: loading spinner and errors -->
+        <div id="loading" class="loading" hidden>
+            <div class="spinner"></div>
+            <p>Loading weather...</p>
+        </div>
+        <p id="error-message" class="error-message" role="alert" hidden></p>
+
+        <!-- Weather results (hidden until data arrives) -->
+        <main id="weather" class="weather" hidden>
+
+            <!-- Current weather card -->
+            <section class="card current-card">
+                <h2 id="city-name" class="city-name"></h2>
+                <p id="date-text" class="date-text"></p>
+
+                <div class="current-main">
+                    <div id="weather-icon" class="weather-icon" aria-hidden="true"></div>
+                    <div>
+                        <p id="temperature" class="temperature"></p>
+                        <p id="condition" class="condition"></p>
+                    </div>
+                </div>
+
+                <div class="details">
+                    <div class="detail">
+                        <span class="detail-label">Feels like</span>
+                        <span id="feels-like" class="detail-value"></span>
+                    </div>
+                    <div class="detail">
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity" class="detail-value"></span>
+                    </div>
+                    <div class="detail">
+                        <span class="detail-label">Wind speed</span>
+                        <span id="wind" class="detail-value"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-day forecast -->
+            <section>
+                <h2 class="section-title">5-Day Forecast</h2>
+                <div id="forecast" class="forecast"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

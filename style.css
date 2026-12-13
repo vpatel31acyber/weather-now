@@ -1,0 +1,375 @@
+/* ---------- Basic setup ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --blue-dark: #1e4f7a;
+    --blue: #3b8fd9;
+    --blue-light: #eaf5ff;
+    --text: #1f3347;
+    --muted: #5f7b94;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --shadow: 0 6px 20px rgba(40, 90, 140, 0.15);
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(160deg, #d9efff 0%, #bfe1fb 50%, #eaf6ff 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+.page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 16px 20px;
+}
+
+/* Hides text visually but keeps it for screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* ---------- Header ---------- */
+.header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.logo {
+    font-size: 2.4rem;
+    color: var(--blue-dark);
+    letter-spacing: 0.5px;
+}
+
+.tagline {
+    color: var(--muted);
+}
+
+/* ---------- Search and buttons ---------- */
+.controls {
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: var(--blue);
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #2b7bc4;
+}
+
+.btn-light {
+    background: #fff;
+    color: var(--blue-dark);
+    box-shadow: var(--shadow);
+}
+
+.control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Celsius / Fahrenheit switch */
+.unit-toggle {
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+}
+
+.unit-button {
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    font-size: 1rem;
+    border-radius: 9px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.unit-button.active {
+    background: var(--blue);
+    color: #fff;
+}
+
+/* ---------- Loading and error ---------- */
+.loading {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--muted);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px;
+    border: 4px solid #cfe5f8;
+    border-top-color: var(--blue);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+.error-message {
+    background: #ffe9e9;
+    color: #a32626;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+/* The hidden attribute should always win over display rules */
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- Weather cards ---------- */
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.weather {
+    animation: fadeUp 0.5s ease;
+}
+
+.city-name {
+    font-size: 1.7rem;
+    color: var(--blue-dark);
+}
+
+.date-text {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.current-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin: 10px 0 20px;
+}
+
+.weather-icon {
+    font-size: 5rem;
+    line-height: 1;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+.temperature {
+    font-size: 3.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.condition {
+    font-size: 1.2rem;
+    color: var(--muted);
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.detail {
+    background: var(--blue-light);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.detail-value {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* ---------- Forecast ---------- */
+.section-title {
+    margin: 26px 0 12px;
+    color: var(--blue-dark);
+    font-size: 1.3rem;
+}
+
+.forecast {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.forecast-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 16px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+}
+
+.forecast-card:hover {
+    transform: translateY(-4px);
+}
+
+.forecast-day {
+    font-weight: 600;
+}
+
+.forecast-date {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.forecast-icon {
+    font-size: 2.2rem;
+    margin: 6px 0;
+}
+
+.forecast-text {
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-height: 2.4em;
+}
+
+.forecast-temps {
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.forecast-low {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.footer a {
+    color: var(--blue-dark);
+}
+
+/* ---------- Animations ---------- */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 700px) {
+    .forecast {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 1.9rem;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .control-row {
+        justify-content: center;
+    }
+
+    .card {
+        padding: 18px 14px;
+    }
+
+    .temperature {
+        font-size: 2.8rem;
+    }
+
+    .weather-icon {
+        font-size: 4rem;
+    }
+
+    .details {
+        gap: 8px;
+    }
+
+    .forecast {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* the 5th card would sit alone, so let it use the full width */
+    .forecast-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
